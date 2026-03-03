@@ -1,0 +1,30 @@
+created:
+    - database/factories/UserTypeFactory.php
+    - database/factories/UserFactory.php
+    - database/factories/UserAddressFactory.php
+    - database/factories/ItemFactory.php
+    - database/factories/TradeFactory.php
+    - database/factories/TradeItemFactory.php
+    - database/factories/NotificationFactory.php
+    - database/migrations/2026_03_03_130303_create_user_types_table.php
+    - database/migrations/2026_03_03_130304_create_users_table.php
+    - database/migrations/2026_03_03_130305_create_user_addresses_table.php
+    - database/migrations/2026_03_03_130306_create_items_table.php
+    - database/migrations/2026_03_03_130307_create_trades_table.php
+    - database/migrations/2026_03_03_130308_create_trade_items_table.php
+    - database/migrations/2026_03_03_130309_create_notifications_table.php
+    - app/Models/UserType.php
+    - app/Models/User.php
+    - app/Models/UserAddress.php
+    - app/Models/Item.php
+    - app/Models/Trade.php
+    - app/Models/TradeItem.php
+    - app/Models/Notification.php
+models:
+    UserType: { type: string }
+    User: { user_type_id: 'id foreign:user_types', user_name: string, email: 'string unique', password_hash: string, timestamps: timestamps }
+    UserAddress: { user_id: 'id foreign:users', title: string }
+    Item: { name: string, description: 'string nullable', item_type: string, rarity: string, required_level: integer, power: integer, speed: integer, durability: integer, magic_property: 'string nullable', created_at: timestamp }
+    Trade: { sender_id: 'id foreign:users', receiver_id: 'id foreign:users', status: string, created_at: timestamp }
+    TradeItem: { trade_id: 'id foreign:trades', item_id: 'id foreign:items', from_user_id: 'id foreign:users', quantity: integer }
+    Notification: { user_id: 'id foreign:users', trade_id: 'id foreign:trades', notification_type: string, message: string, is_read: boolean, created_at: timestamp }
