@@ -19,6 +19,8 @@ class Trade extends Model
         'sender_id',
         'receiver_id',
         'status',
+        'sender_accepted',
+        'receiver_accepted',
     ];
 
     /**
@@ -32,7 +34,8 @@ class Trade extends Model
             'id' => 'integer',
             'sender_id' => 'integer',
             'receiver_id' => 'integer',
-            'created_at' => 'timestamp',
+            'sender_accepted' => 'boolean',
+            'receiver_accepted' => 'boolean',
         ];
     }
 
@@ -44,5 +47,10 @@ class Trade extends Model
     public function receiver(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function tradeItems()
+    {
+        return $this->hasMany(TradeItem::class);
     }
 }

@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Models\UserType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class UserFactory extends Factory
@@ -13,10 +12,21 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_type_id' => UserType::factory(),
-            'user_name' => fake()->userName(),
+            'user_type_id' => \App\Models\UserType::factory(),
+            'name' => fake()->name(),
             'email' => fake()->safeEmail(),
-            'password_hash' => fake()->word(),
+            'password' => bcrypt('password'),
+            'email_verified_at' => now(),
         ];
+    }
+
+    /**
+     * State for unverified user.
+     */
+    public function unverified(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'email_verified_at' => null,
+        ]);
     }
 }

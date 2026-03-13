@@ -38,4 +38,14 @@ class Item extends Model
             'created_at' => 'timestamp',
         ];
     }
+
+    /**
+     * Get all users who own this item.
+     */
+    public function users()
+    {
+        return $this->belongsToMany(\App\Models\User::class, 'user_items')
+            ->withPivot('quantity')
+            ->withTimestamps();
+    }
 }

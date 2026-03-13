@@ -15,10 +15,11 @@ return new class extends Migration
 
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_type_id')->constrained();
-            $table->string('user_name');
+            $table->foreignId('user_type_id')->default(1)->constrained();
+            $table->string('name');
             $table->string('email')->unique();
-            $table->string('password_hash');
+            $table->timestamp('email_verified_at')->nullable();
+            $table->string('password');
             $table->timestamps();
         });
 

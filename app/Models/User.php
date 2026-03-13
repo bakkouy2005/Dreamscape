@@ -3,12 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Spatie\Permission\Traits\HasRoles;
 
-class User extends Model
+class User extends Authenticatable
 {
-    use HasFactory;
+    use HasFactory, HasRoles;
 
     /**
      * The attributes that are mass assignable.
@@ -17,9 +18,9 @@ class User extends Model
      */
     protected $fillable = [
         'user_type_id',
-        'user_name',
+        'name',
         'email',
-        'password_hash',
+        'password',
     ];
 
     /**
@@ -38,5 +39,31 @@ class User extends Model
     public function userType(): BelongsTo
     {
         return $this->belongsTo(UserType::class);
+    }
+
+    /**
+     * Get all items owned by the user.
+     */
+    public function items()
+    {
+        return $this->belongsToMany(\App\Models\Item::class, 'user_items')
+            ->withPivot('quantity')
+            ->withTimestamps();
+    }
+
+    /**
+     * Get the display name for Filament admin panel.
+     */
+    public function getUserName(): string
+    {
+        return $this->user_name ?? $this->email;
+    }
+
+    /**
+     * Get the username for Filament compatibility.
+     */
+    public function username(): string
+    {
+        return $this->user_name ?? $this->email;
     }
 }

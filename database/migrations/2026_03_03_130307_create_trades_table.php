@@ -18,6 +18,8 @@ return new class extends Migration
             $table->foreignId('sender_id')->constrained('users');
             $table->foreignId('receiver_id')->constrained('users');
             $table->string('status');
+            $table->boolean('sender_accepted')->default(false);
+            $table->boolean('receiver_accepted')->default(false);
             $table->timestamps();
         });
 

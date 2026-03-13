@@ -35,7 +35,7 @@ class Notification extends Model
             'user_id' => 'integer',
             'trade_id' => 'integer',
             'is_read' => 'boolean',
-            'created_at' => 'timestamp',
+            // 'created_at' => 'timestamp', // Remove so Laravel uses Carbon
         ];
     }
 
